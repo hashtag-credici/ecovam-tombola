@@ -1,0 +1,18 @@
+/* ECOVAM light palette. Keep the latest draw yellow and earlier draws green. */
+:root{color-scheme:light;--bg:#f6f8f5;--surface:#fff;--soft:#e7eee8;--text:#23332a;--muted:#526057;--accent:#235d43;--border:#a6b8aa;--yellow:#ffe600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline-color:#235d43}
+.button:hover:not(:disabled),.close:hover{background:#e7eee8}
+.button.primary{color:#fff}
+.button.primary:hover:not(:disabled){background:#17472f}
+.button.danger{border-color:#a42c32;color:#8c2329}
+.number{background:#fff;color:#23332a;border-color:#a6b8aa}
+.number:hover{background:#dce9df;border-color:#235d43}
+.number.is-drawn{background:#235d43;color:#fff;border-color:#235d43}
+.number.is-drawn:hover{background:#17472f}
+.number.is-last,.number.is-last:hover{background:#ffe600;border-color:#b09900;color:#18221c;box-shadow:inset 0 0 0 2px #18221c}
+.recent-number{background:#235d43;color:#fff}
+.recent-number.empty{background:#d5e4d8;color:#526057}
+.recent-number.latest{background:#ffe600;color:#18221c}
+.manual-form input::placeholder{color:#526057;opacity:1}
+.notice.error{color:#a42c32}
+dialog::backdrop{background:#18221c99}

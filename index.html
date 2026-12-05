@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>Tombola | Amici dell’ECOVAM</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-light.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tabellone">Vai al tabellone</a>
+  <header class="topbar">
+    <div class="brand"><img src="assets/logo.png" width="56" height="56" alt=""><div><strong>Amici dell’ECOVAM</strong><span>La tombola insieme</span></div></div>
+    <div class="header-actions">
+      <button class="button quiet" id="fullscreen" type="button">Schermo intero</button>
+      <button class="button" id="open-settings" type="button">Impostazioni</button>
+    </div>
+  </header>
+  <main class="stage" id="tabellone">
+    <div class="intro"><div><p class="eyebrow">Giochiamo insieme</p><h1>La tombola</h1></div><p class="draw-count"><strong id="draw-count">0</strong><span> numeri estratti</span></p></div>
+    <div class="game-layout">
+      <section class="board-section" aria-labelledby="board-title">
+        <div class="section-heading"><h2 id="board-title">Tabellone</h2><span>Seleziona un numero per segnarlo</span></div>
+        <div id="board" class="board" aria-label="Numeri da 1 a 90"></div>
+        <div class="operator-bar">
+          <form id="number-form" class="manual-form"><label for="number-input">Numero estratto</label><input id="number-input" name="numero" type="number" min="1" max="90" inputmode="numeric" autocomplete="off" placeholder="1-90" required><button class="button primary" type="submit">Segna</button></form>
+          <button class="button quiet" id="undo" type="button">Annulla ultimo</button>
+          <button class="button generate" id="generate" type="button" disabled>Genera numero</button>
+        </div>
+      </section>
+      <aside class="recent-section" aria-labelledby="recent-title"><div class="section-heading"><h2 id="recent-title">Ultimi estratti</h2><span>Il più recente per primo</span></div><div id="recent" class="recent" aria-live="polite"></div></aside>
+    </div>
+    <section class="prize-section" aria-labelledby="prize-title"><div class="section-heading"><h2 id="prize-title">Premi assegnati</h2><button class="text-button" id="open-prizes" type="button">Gestisci premi</button></div><div class="prize-grid" id="prizes"></div></section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">Attiva JavaScript per utilizzare il tabellone.</p></noscript>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-content"><div class="dialog-heading"><div><p class="eyebrow">Pannello di controllo</p><h2 id="settings-title">Impostazioni</h2></div><button class="close" type="button" data-close="settings-dialog" aria-label="Chiudi impostazioni">×</button></div>
+    <label class="toggle-row"><span><strong>Estrazione con il computer</strong><small>Abilita il pulsante per estrarre un numero casuale non ancora uscito.</small></span><input id="computer-enabled" type="checkbox"></label>
+    <div class="setting-row"><div><strong>Nuova partita</strong><p>Cancella i numeri e i premi assegnati; conserva i totali impostati.</p></div><button class="button danger" id="reset" type="button">Nuova partita</button></div>
+    <p class="dialog-note">La partita viene salvata in questo browser, su questo dispositivo. Non cancellare i dati del browser durante l’evento.</p>
+  </div></dialog>
+  <dialog id="prizes-dialog" aria-labelledby="manage-prizes-title"><div class="dialog-content"><div class="dialog-heading"><div><p class="eyebrow">Pannello di controllo</p><h2 id="manage-prizes-title">Gestisci premi</h2></div><button class="close" type="button" data-close="prizes-dialog" aria-label="Chiudi gestione premi">×</button></div><p class="dialog-note top-note">Imposta i premi totali e aggiorna quelli assegnati. Lascia vuoto il totale se non lo conosci.</p><div id="prize-controls" class="prize-controls"></div><button class="button primary dialog-done" type="button" data-close="prizes-dialog">Fatto</button></div></dialog>
+</body>
+</html>
